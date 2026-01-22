@@ -19,6 +19,10 @@ class DeliveryLogsController {
       throw new AppError("Delivery not found", 404)
     }
 
+    if (delivery.status === "delivered") {
+      throw new AppError("This order has already been delivered")
+    }
+
     if (delivery.status === "processing") {
       throw new AppError("Change status to shipped", 404)
     }
@@ -41,7 +45,11 @@ class DeliveryLogsController {
     const { delivery_id } = paramsSchema.parse(request.params)
 
     const delivery = await prisma.delivery.findUnique({
-      where: { id: delivery_id }
+      where: { id: delivery_id },
+      include: {
+        user: true,
+        logs: true
+      }
     })
 
     if (request.user?.role === "customer" && request.user.id !== delivery?.userId) {
