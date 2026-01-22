@@ -18,6 +18,7 @@ describe("UsersController", () => {
       password: "password123"
     })
 
+
     //Validating if it was created
     expect(response.status).toBe(201)
     //If validated, there should be an ID
@@ -26,5 +27,18 @@ describe("UsersController", () => {
     expect(response.body.name).toBe("Test User")
 
     user_id = response.body.id
+  })
+
+  it("should throw an error if user with the same email already exists", async () => {
+    const response = await request(app).post("/users").send({
+      name: "Duplicate User",
+      email: "testuser@email.com",
+      password: "password123"
+    })
+
+    //If user exists, statusCode should be 400
+    expect(response.status).toBe(400)
+    //And should return the following message
+    expect(response.body.message).toBe("User with same email already exists")
   })
 })
