@@ -9,7 +9,14 @@
 ![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white)
 ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
 
-## **Key Features**
+## Table of Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Quick Start](#quick-start)
+- [Prerequisites](#prerequisites)
+
+## **Features**
 
 - **JWT Multi-Role Authentication**: Role-based permissions for admin and client.
 - **Full CRUD**: Deliveries with status tracking (pending, in transit, delivered).
